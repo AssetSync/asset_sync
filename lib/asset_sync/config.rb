@@ -9,11 +9,6 @@ module AssetSync
 
     class Invalid < StandardError; end
 
-    # Excon versions before 1.10.0 shared their socket reuse flag between threads,
-    # so threads sharing a persistent connection kept closing each other's sockets.
-    # https://github.com/excon/excon/pull/985
-    EXCON_THREAD_SAFE_PERSISTENT_VERSION = Gem::Version.new("1.10.0")
-
     # AssetSync
     attr_accessor :existing_remote_files # What to do with your existing remote files? (keep or delete)
     attr_accessor :compression
@@ -153,14 +148,6 @@ module AssetSync
 
     def aws_iam?
       aws_iam_roles == true
-    end
-
-    def thread_safe_persistent_connections?
-      defined?(::Excon::VERSION) && Gem::Version.new(::Excon::VERSION) >= EXCON_THREAD_SAFE_PERSISTENT_VERSION
-    end
-
-    def unsafe_persistent_connections?
-      aws? && concurrent_uploads && fog_options[:persistent] && !thread_safe_persistent_connections?
     end
 
     def fail_silently?
@@ -325,7 +312,7 @@ module AssetSync
         options.merge!({:aws_signature_version => aws_signature_version}) if aws_signature_version
         options.merge!({:path_style => fog_path_style}) if fog_path_style
         options.merge!({:region => fog_region}) if fog_region
-        options.merge!({:persistent => true}) if !concurrent_uploads || thread_safe_persistent_connections?
+        options.merge!({:persistent => true})
       elsif rackspace?
         options.merge!({
           :rackspace_username => rackspace_username,

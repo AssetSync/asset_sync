@@ -23,13 +23,7 @@ module AssetSync
     end
 
     def connection
-      @connection ||= begin
-        if self.config.unsafe_persistent_connections?
-          AssetSync.warn "AssetSync: persistent connections with concurrent_uploads need excon >= #{Config::EXCON_THREAD_SAFE_PERSISTENT_VERSION}, " \
-            "older versions reopen a connection for most uploads (https://github.com/excon/excon/pull/985)"
-        end
-        Fog::Storage.new(self.config.fog_options)
-      end
+      @connection ||= Fog::Storage.new(self.config.fog_options)
     end
 
     def bucket

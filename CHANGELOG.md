@@ -11,8 +11,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
-- Keep AWS connections open between uploads (`persistent: true`), except for
-  concurrent uploads on excon < 1.10.0, which warn when it is set explicitly
+- Keep AWS connections open between uploads (`persistent: true`)
+- Require fog-core >= 2.7.0 and Ruby >= 3.3: fog-core 2.7.0 requires excon
+  1.10, whose persistent connections are safe to share between threads
 
 ### Fixed
 

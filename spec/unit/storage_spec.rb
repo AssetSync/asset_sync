@@ -8,30 +8,6 @@ describe AssetSync::Storage do
     double("file like object").as_null_object
   end
 
-  describe '#connection' do
-    before(:each) do
-      @config = AssetSync::Config.new
-      @config.fog_provider = 'AWS'
-      @config.aws_access_key_id = 'aaaa'
-      @config.aws_secret_access_key = 'bbbb'
-      @config.concurrent_uploads = true
-      @config.fog_options = { persistent: true }
-      allow(Fog::Storage).to receive(:new)
-    end
-
-    it 'warns when concurrent uploads share a persistent connection on excon < 1.10.0' do
-      stub_const("Excon::VERSION", "1.9.1")
-      expect(AssetSync).to receive(:warn).with(/excon >= 1\.10\.0/)
-      AssetSync::Storage.new(@config).connection
-    end
-
-    it 'does not warn with excon >= 1.10.0' do
-      stub_const("Excon::VERSION", "1.10.0")
-      expect(AssetSync).not_to receive(:warn)
-      AssetSync::Storage.new(@config).connection
-    end
-  end
-
   describe '#upload_files' do
     before(:each) do
       @local_files = ["local_image2.jpg", "local_image1.jpg", "local_stylesheet1.css", "local_stylesheet2.css"]
