@@ -305,6 +305,48 @@ describe AssetSync do
     end
   end
 
+  describe 'persistent connections' do
+    before(:each) do
+      AssetSync.config = AssetSync::Config.new
+      AssetSync.configure do |config|
+        config.fog_provider = 'AWS'
+        config.aws_access_key_id = 'aaaa'
+        config.aws_secret_access_key = 'bbbb'
+      end
+    end
+
+    it "keeps connections open for sequential uploads" do
+      stub_const("Excon::VERSION", "1.9.1")
+      expect(AssetSync.config.fog_options).to include(persistent: true)
+    end
+
+    it "keeps connections open for concurrent uploads with excon >= 1.10.0" do
+      stub_const("Excon::VERSION", "1.10.0")
+      AssetSync.config.concurrent_uploads = true
+      expect(AssetSync.config.fog_options).to include(persistent: true)
+      expect(AssetSync.config.unsafe_persistent_connections?).to be_falsey
+    end
+
+    it "does not keep connections open for concurrent uploads with older excon" do
+      stub_const("Excon::VERSION", "1.9.1")
+      AssetSync.config.concurrent_uploads = true
+      expect(AssetSync.config.fog_options).not_to have_key(:persistent)
+      expect(AssetSync.config.unsafe_persistent_connections?).to be_falsey
+    end
+
+    it "flags persistent connections set explicitly for concurrent uploads with older excon" do
+      stub_const("Excon::VERSION", "1.9.1")
+      AssetSync.config.concurrent_uploads = true
+      AssetSync.config.fog_options = { persistent: true }
+      expect(AssetSync.config.unsafe_persistent_connections?).to be_truthy
+    end
+
+    it "lets fog_options turn persistent connections off" do
+      AssetSync.config.fog_options = { persistent: false }
+      expect(AssetSync.config.fog_options).to include(persistent: false)
+    end
+  end
+
   describe 'with invalid yml' do
     before(:each) do
       set_rails_root('with_invalid_yml')

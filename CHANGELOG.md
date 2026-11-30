@@ -11,7 +11,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
-- Nothing
+- Keep AWS connections open between uploads (`persistent: true`), except for
+  concurrent uploads on excon < 1.10.0, which warn when it is set explicitly
 
 ### Fixed
 
