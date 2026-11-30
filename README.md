@@ -479,16 +479,6 @@ When using the S3 API
 
 * **rackspace\_auth\_url**: Rackspace auth URL, for Rackspace London use: `https://lon.identity.api.rackspacecloud.com/v2.0`
 
-## Amazon S3 Persistent Connections
-
-With AWS, asset_sync passes `persistent: true` to fog, so uploads reuse their connections instead of opening a new TLS connection for each file. This makes a large difference when uploading many files, especially with `concurrent_uploads`.
-
-To open a new connection for each file instead:
-
-```ruby
-config.fog_options = { persistent: false }
-```
-
 ## Amazon S3 Multiple Region Support
 
 If you are using anything other than the US buckets with S3 then you'll want to set the **region**. For example with an EU bucket you could set the following environment variable.
@@ -561,6 +551,23 @@ Option `compression` supported values:
 - `nil` => Disabled
 - `'gz'` => Only consider gzip compressed one
 - `'br'` => Only consider brotli compressed one
+
+## Persistent Connections
+
+With persistent connections, uploads reuse their connections instead of opening a new TLS connection for each file. This makes a large difference when uploading many files, especially with `concurrent_uploads`.
+
+- **AWS**: asset_sync turns them on by passing `persistent: true` to fog.
+- **Google Storage** with access keys, and **Backblaze B2**: their fog providers use them by default.
+- **Rackspace**: off by default, turn them on with `config.fog_options = { persistent: true }`.
+- **Azure Blob**, and **Google Storage** with a service account: their clients manage their own connections.
+
+To open a new connection for each file instead:
+
+```ruby
+config.fog_options = { persistent: false }
+```
+
+Backblaze B2 ignores this option.
 
 ## Fail Silently
 
