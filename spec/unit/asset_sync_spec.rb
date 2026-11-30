@@ -308,18 +308,34 @@ describe AssetSync do
   describe 'persistent connections' do
     before(:each) do
       AssetSync.config = AssetSync::Config.new
-      AssetSync.configure do |config|
-        config.fog_provider = 'AWS'
-        config.aws_access_key_id = 'aaaa'
-        config.aws_secret_access_key = 'bbbb'
+    end
+
+    {
+      'AWS' => { aws_access_key_id: 'aaaa', aws_secret_access_key: 'bbbb' },
+      'Rackspace' => { rackspace_username: 'aaaa', rackspace_api_key: 'bbbb' },
+      'Google with access keys' => { fog_provider: 'Google', google_storage_access_key_id: 'aaaa', google_storage_secret_access_key: 'bbbb' },
+    }.each do |provider, settings|
+      it "keeps connections open on #{provider}" do
+        AssetSync.config.fog_provider = provider
+        settings.each { |key, value| AssetSync.config.public_send("#{key}=", value) }
+        expect(AssetSync.config.fog_options).to include(persistent: true)
       end
     end
 
-    it "keeps connections open" do
-      expect(AssetSync.config.fog_options).to include(persistent: true)
+    {
+      'Google with a service account' => { fog_provider: 'Google', google_json_key_string: '{}', google_project: 'project' },
+      'AzureRM' => { azure_storage_account_name: 'aaaa', azure_storage_access_key: 'bbbb' },
+      'Backblaze' => { b2_key_id: 'aaaa', b2_key_token: 'bbbb', b2_bucket_id: 'cccc' },
+    }.each do |provider, settings|
+      it "does not pass the persistent option to #{provider}, which does not recognize it" do
+        AssetSync.config.fog_provider = provider
+        settings.each { |key, value| AssetSync.config.public_send("#{key}=", value) }
+        expect(AssetSync.config.fog_options).not_to have_key(:persistent)
+      end
     end
 
     it "lets fog_options turn persistent connections off" do
+      AssetSync.config.fog_provider = 'AWS'
       AssetSync.config.fog_options = { persistent: false }
       expect(AssetSync.config.fog_options).to include(persistent: false)
     end

@@ -556,9 +556,8 @@ Option `compression` supported values:
 
 With persistent connections, uploads reuse their connections instead of opening a new TLS connection for each file. This makes a large difference when uploading many files, especially with `concurrent_uploads`.
 
-- **AWS**: asset_sync turns them on by passing `persistent: true` to fog.
-- **Google Storage** with access keys, and **Backblaze B2**: their fog providers use them by default.
-- **Rackspace**: off by default, turn them on with `config.fog_options = { persistent: true }`.
+- **AWS**, **Rackspace** and **Google Storage** with access keys: asset_sync passes `persistent: true` to fog.
+- **Backblaze B2**: its fog provider always uses them.
 - **Azure Blob**, and **Google Storage** with a service account: their clients manage their own connections.
 
 To open a new connection for each file instead:

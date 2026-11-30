@@ -312,7 +312,6 @@ module AssetSync
         options.merge!({:aws_signature_version => aws_signature_version}) if aws_signature_version
         options.merge!({:path_style => fog_path_style}) if fog_path_style
         options.merge!({:region => fog_region}) if fog_region
-        options.merge!({:persistent => true})
       elsif rackspace?
         options.merge!({
           :rackspace_username => rackspace_username,
@@ -352,6 +351,7 @@ module AssetSync
         raise ArgumentError, "AssetSync Unknown provider: #{fog_provider} only AWS, Rackspace and Google are supported currently."
       end
 
+      options.merge!({:persistent => true}) if aws? || rackspace? || google_interop?
       options.merge!(@fog_options) if @fog_options
       options
     end
