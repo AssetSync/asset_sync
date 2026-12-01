@@ -15,7 +15,9 @@ Gem::Specification.new do |s|
 
   s.license = 'MIT'
 
-  s.add_dependency("fog-core")
+  s.required_ruby_version = ">= 3.3"
+
+  s.add_dependency("fog-core", ">= 2.7.0")
   s.add_dependency('unf')
   s.add_dependency('activemodel', ">= 4.1.0")
   s.add_dependency('mime-types', ">= 2.99")

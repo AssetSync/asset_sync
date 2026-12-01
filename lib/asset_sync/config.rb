@@ -351,6 +351,7 @@ module AssetSync
         raise ArgumentError, "AssetSync Unknown provider: #{fog_provider} only AWS, Rackspace and Google are supported currently."
       end
 
+      options.merge!({:persistent => true}) if aws? || rackspace? || google_interop?
       options.merge!(@fog_options) if @fog_options
       options
     end

@@ -81,7 +81,8 @@ describe AssetSync do
       it "should return the correct fog_options" do
         expected_fog_options = { google_storage_access_key_id: "aaaa",
                                 google_storage_secret_access_key: "bbbb",
-                                provider: "Google"}
+                                provider: "Google",
+                                persistent: true}
         expect(AssetSync.config.fog_options).to eq(expected_fog_options)
       end
 

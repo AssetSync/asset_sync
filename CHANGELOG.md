@@ -11,7 +11,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
-- Nothing
+- Keep connections open between uploads (`persistent: true`) on AWS,
+  Rackspace and Google Storage with access keys
+- Require fog-core >= 2.7.0 and Ruby >= 3.3: fog-core 2.7.0 requires excon
+  1.10, whose persistent connections are safe to share between threads
 
 ### Fixed
 

@@ -552,6 +552,41 @@ Option `compression` supported values:
 - `'gz'` => Only consider gzip compressed one
 - `'br'` => Only consider brotli compressed one
 
+## Persistent Connections
+
+With persistent connections, uploads reuse their connections instead of opening a new TLS connection for each file. This makes a large difference when uploading many files, especially with `concurrent_uploads`.
+
+### Enabled automatically
+
+asset_sync enables persistent connections automatically for:
+
+- AWS
+- Rackspace
+- Google Storage with access keys (the XML API)
+
+asset_sync sets the option; how each adapter uses it is up to the adapter.
+
+To disable them and open a new connection for each file:
+
+```ruby
+config.fog_options = { persistent: false }
+```
+
+### Other providers
+
+You can also set `persistent: true` for other providers:
+
+```ruby
+config.fog_options = { persistent: true }
+```
+
+asset_sync passes this option to the provider's fog adapter, and the adapter decides how to handle connections. This logic lives in each adapter, not in asset_sync, so it can change between adapter versions: check your adapter's documentation or code if it matters for your setup.
+
+At the time of writing:
+
+- **Backblaze B2** (fog-backblaze): always uses persistent connections, and ignores this option.
+- **Azure Blob** (fog-azure-rm) and **Google Storage with a service account** (fog-google, JSON API): manage their own connections. fog ignores the option and logs `Unrecognized arguments: persistent`.
+
 ## Fail Silently
 
 With the `fail_silently` option enabled, when running `rake assets:precompile` AssetSync will never throw an error due to missing configuration variables.
