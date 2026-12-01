@@ -556,17 +556,36 @@ Option `compression` supported values:
 
 With persistent connections, uploads reuse their connections instead of opening a new TLS connection for each file. This makes a large difference when uploading many files, especially with `concurrent_uploads`.
 
-- **AWS**, **Rackspace** and **Google Storage** with access keys: asset_sync passes `persistent: true` to fog.
-- **Backblaze B2**: its fog provider always uses them.
-- **Azure Blob**, and **Google Storage** with a service account: their clients manage their own connections.
+### Enabled automatically
 
-To open a new connection for each file instead:
+asset_sync enables persistent connections automatically for:
+
+- AWS
+- Rackspace
+- Google Storage with access keys (the XML API)
+
+asset_sync sets the option; how each adapter uses it is up to the adapter.
+
+To disable them and open a new connection for each file:
 
 ```ruby
 config.fog_options = { persistent: false }
 ```
 
-Backblaze B2 ignores this option.
+### Other providers
+
+You can also set `persistent: true` for other providers:
+
+```ruby
+config.fog_options = { persistent: true }
+```
+
+asset_sync passes this option to the provider's fog adapter, and the adapter decides how to handle connections. This logic lives in each adapter, not in asset_sync, so it can change between adapter versions: check your adapter's documentation or code if it matters for your setup.
+
+At the time of writing:
+
+- **Backblaze B2** (fog-backblaze): always uses persistent connections, and ignores this option.
+- **Azure Blob** (fog-azure-rm) and **Google Storage with a service account** (fog-google, JSON API): manage their own connections. fog ignores the option and logs `Unrecognized arguments: persistent`.
 
 ## Fail Silently
 
