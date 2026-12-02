@@ -11,16 +11,26 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
-- Keep connections open between uploads (`persistent: true`) on AWS,
-  Rackspace and Google Storage with access keys
-- Require fog-core >= 2.7.0 and Ruby >= 3.3: fog-core 2.7.0 requires excon
-  1.10, whose persistent connections are safe to share between threads
+- Nothing
 
 ### Fixed
 
 - Nothing
 
-[Unreleased]: https://github.com/AssetSync/asset_sync/compare/v2.19.4...HEAD
+[Unreleased]: https://github.com/AssetSync/asset_sync/compare/v2.20.0...HEAD
+
+
+## [2.20.0] - 2026-12-02
+
+### Changed
+
+- Keep connections open between uploads (`persistent: true`) on AWS,
+  Rackspace and Google Storage with access keys
+  (https://github.com/AssetSync/asset_sync/pull/482)
+- Require fog-core >= 2.7.0 and Ruby >= 3.3: fog-core 2.7.0 requires excon
+  1.10, whose persistent connections are safe to share between threads
+
+[2.20.0]: https://github.com/AssetSync/asset_sync/compare/v2.19.4...v2.20.0
 
 
 ## [2.19.4] - 2026-10-29

@@ -1,5 +1,5 @@
 # frozen_string_literal: true
 
 module AssetSync
-  VERSION = "2.19.4"
+  VERSION = "2.20.0"
 end
