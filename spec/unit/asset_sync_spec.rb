@@ -235,6 +235,22 @@ describe AssetSync do
     end
   end
 
+  describe 'with gzip_compression in yml' do
+    let(:config) { AssetSync::Config.new }
+
+    it "config.compression should be 'gz' when true" do
+      allow(config).to receive(:yml).and_return("gzip_compression" => true)
+      config.load_yml!
+      expect(config.compression).to eq("gz")
+    end
+
+    it "config.compression should be nil when false" do
+      allow(config).to receive(:yml).and_return("gzip_compression" => false)
+      config.load_yml!
+      expect(config.compression).to be_nil
+    end
+  end
+
   describe 'with manifest enabled' do
     before(:each) do
       AssetSync.config = AssetSync::Config.new
