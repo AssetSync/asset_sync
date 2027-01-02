@@ -15,7 +15,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- Nothing
+- Fix `gzip_compression: false` in `asset_sync.yml` enabling gzip compression
 
 [Unreleased]: https://github.com/AssetSync/asset_sync/compare/v2.20.0...HEAD
 
